@@ -17,8 +17,6 @@ st.set_page_config(
     page_icon="🍀",
 )
 
-#st.set_page_background()
-
 # --- CSS global ---
 st.html(
     """
@@ -45,6 +43,13 @@ st.html(
         background-color: #81C784 !important;
         border-color: #66BB6A !important;
     }
+    
+    header[data-testid="stHeader"] {
+        display: none !important;
+    }
+    div[data-testid="manage-app-button"] {
+        display: none !important;
+    }    
     </style>
     """
 )
