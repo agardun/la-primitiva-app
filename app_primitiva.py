@@ -43,7 +43,7 @@ st.html(
         background-color: #81C784 !important;
         border-color: #66BB6A !important;
     }
-    
+
     header[data-testid="stHeader"] {
         display: none !important;
     }
@@ -51,7 +51,8 @@ st.html(
         display: none !important;
     }    
     </style>
-    """
+    """,
+    unsafe_allow_html=True,
 )
 
 # --- Aviso de juego responsable (al final, con overlay) ---
