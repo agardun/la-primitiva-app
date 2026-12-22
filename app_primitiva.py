@@ -17,22 +17,23 @@ st.set_page_config(
     page_icon="🍀",
 )
 
-# --- CSS global ---
-st.html(
+st.markdown(
     """
     <style>
-
+    header[data-testid="stHeader"] {
+        display: none !important;
+    }
+    div[data-testid="manage-app-button"] {
+        display: none !important;
+    }
     [data-testid="stAppViewContainer"] {
         background-color: #FFFDE7 !important;
         background-image: radial-gradient(#F3F0E7 0.9px, transparent 0.5px) !important;
         background-size: 20px 20px !important;
     }
-
-    /* Selectboxes más pequeños */
     div[data-testid="stSelectbox"] div[data-baseweb="select"] {
         font-size: 0.85rem !important;
     }
-    /* Botones verdes (secundarios) */
     button[kind="secondary"] {
         background-color: #E8F5E9 !important;
         border-color: #81C784 !important;
@@ -43,13 +44,6 @@ st.html(
         background-color: #81C784 !important;
         border-color: #66BB6A !important;
     }
-
-    header[data-testid="stHeader"] {
-        display: none !important;
-    }
-    div[data-testid="manage-app-button"] {
-        display: none !important;
-    }    
     </style>
     """,
     unsafe_allow_html=True,
