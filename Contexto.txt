@@ -1,0 +1,50 @@
+=== PROYECTO PRIMITIVA — CONTEXTO v1.0 ===
+Última actualización: 22/12/2026
+
+--- QUÉ ES ---
+App Streamlit para generar combinaciones de La Primitiva con criterios estadísticos.
+Lee el histórico de sorteos de Supabase y ofrece 4 criterios: Hots, Colds, Equilibrado, Aleatorio.
+Los sorteos son aleatorios: los criterios son formas de elegir, no de predecir.
+
+--- STACK ---
+- Python 3.x, Streamlit, Supabase (PostgreSQL), python-dotenv.
+- Claves: publishable (app) / secret (carga inicial y ETL).
+- Credenciales en .env (local) o st.secrets (despliegue).
+
+--- ESTRUCTURA ---
+- app_primitiva.py: orquestador.
+- db.py: conexión a Supabase y lecturas (tabla sorteos_primitiva).
+- carga_inicial_primitiva.py: carga inicial (4229 sorteos).
+- update_primitiva.py: actualización desde CSV local (diálogo de Windows).
+- actualizar_primitiva.bat: lanzador para doble clic (no se sube a GitHub).
+- primitiva/frecuencias.py: frecuencias y percentiles (números, complementario, reintegro).
+- primitiva/patrones.py: pares/ternas de afinidad (solo números, Hots).
+- primitiva/textos.py: textos en español (centralizados).
+- primitiva/criterios/: 4 criterios (aleatorio, calientes, frios, equilibrado).
+- primitiva/secciones/: cabecera, generador, comb_display, consulta, footer.
+
+--- DATOS ---
+- Tabla: sorteos_primitiva.
+- Campos: fecha (date), combinacion (smallint[6]), complementario (smallint), reintegro (smallint), created_at.
+- Reintegro = -1 en sorteos antiguos (sin dato).
+- Histórico: 4229 sorteos (1985-2026).
+- Fuente: CSV de Lotoideas.com (actualización manual con update_primitiva.py).
+
+--- CRITERIOS ---
+- 6 números (1-49) + 1 complementario (1-49) + 1 reintegro (0-9).
+- Hots: top 30% con filtro σ (independiente por bombo) + pares/ternas en números.
+- Colds: bottom 30% con filtro σ (independiente por bombo).
+- Equilibrado: 3 Hots + 3 Colds en números; complementario/reintegro 50/50 Hot/Cold.
+- Aleatorio: sin criterio.
+- Pares/ternas: solo a los 6 números (Hots).
+
+--- UI ---
+- Fondo: patrón de puntos suave (#FFFDE7 + #F3F0E7).
+- Botones verdes, badges azul #2C5F8A, tarjetas 48×62.
+- Consulta: por número de sorteos o por rango de fechas (rango 1985-2026).
+- Enlace a Euromillones en el footer.
+
+--- NOTAS OPERATIVAS ---
+- Parar Streamlit: Ctrl+C con la pestaña abierta.
+- Compilar: python -m py_compile archivo.py.
+- El aviso de juego responsable se muestra al cargar (overlay con bloqueo de 5s).
