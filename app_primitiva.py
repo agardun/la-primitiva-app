@@ -9,7 +9,6 @@ from primitiva.frecuencias import calcular_frecuencias, calcular_percentiles
 from primitiva.secciones import separador_verde
 from primitiva.secciones import cabecera, generador, consulta, footer
 from primitiva.textos import t
-from neonui import set_page_background
 
 # --- Configuración de la página (primera llamada a Streamlit) ---
 st.set_page_config(
@@ -20,17 +19,6 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    header[data-testid="stHeader"] {
-        display: none !important;
-    }
-    div[data-testid="manage-app-button"] {
-        display: none !important;
-    }
-    [data-testid="stAppViewContainer"] {
-        background-color: #FFFDE7 !important;
-        background-image: radial-gradient(#F3F0E7 0.9px, transparent 0.5px) !important;
-        background-size: 20px 20px !important;
-    }
     div[data-testid="stSelectbox"] div[data-baseweb="select"] {
         font-size: 0.85rem !important;
     }
@@ -43,6 +31,12 @@ st.markdown(
     button[kind="secondary"]:hover {
         background-color: #81C784 !important;
         border-color: #66BB6A !important;
+    }
+    header[data-testid="stHeader"] {
+        display: none !important;
+    }
+    div[data-testid="manage-app-button"] {
+        display: none !important;
     }
     </style>
     """,

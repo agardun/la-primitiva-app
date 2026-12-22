@@ -75,7 +75,7 @@ T = {
         "Juega con responsabilidad.<br>"
         "Solo adultos (18+)"
     ),
-    "copyright": "🍀 © {year} LA PRIMITIVA · v1.0",
+    "copyright": "🍀 © {year} La Primitiva · v1.0",
     "contacto": "Contacto",
 
     # --- Criterios ---
