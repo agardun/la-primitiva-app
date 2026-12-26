@@ -37,10 +37,22 @@ ERROR_MARKERS = [
     "ModuleNotFoundError",
 ]
 
+
 def is_streamlit_running(page) -> bool:
-    """Heurística: la app está operativa si aparece el contenedor de Streamlit."""
+    """Espera a que la app de Streamlit monte contenido real (no solo el shell)."""
+    fallback_texts = ["LA PRIMITIVA", "Primitiva", "Combinaciones", "Reintegro"]
+
+    # Espera hasta 30s a que aparezca algún texto de la app
+    for text in fallback_texts:
+        try:
+            page.get_by_text(text, exact=False).first.wait_for(timeout=30_000)
+            return True
+        except PWTimeout:
+            continue
+
+    # Si no aparece texto, al menos espera a que exista algún widget de Streamlit
     try:
-        page.wait_for_selector("[data-testid='stAppViewContainer']", timeout=10_000)
+        page.wait_for_selector("[data-testid]", timeout=10_000)
         return True
     except PWTimeout:
         return False
@@ -79,17 +91,14 @@ def attempt_wake(page) -> None:
     """Un intento completo: navegar, detectar, despertar, verificar."""
     print(f"→ Navegando a {APP_URL}")
     page.goto(APP_URL, wait_until="domcontentloaded", timeout=NAV_TIMEOUT_MS)
-    time.sleep(3)  # margen para que Streamlit monte el DOM
+    time.sleep(5)  # margen para que Streamlit monte el DOM
 
     if detect_sleep_screen(page):
         print("  → App DORMIDA. Despertando...")
         if not click_wake_button(page):
             raise RuntimeError("No se encontró el botón de despertar")
         time.sleep(POST_CLICK_SETTLE_S)
-        try:
-            page.wait_for_load_state("networkidle", timeout=BOOT_TIMEOUT_MS)
-        except PWTimeout:
-            pass
+        time.sleep(10)  # margen para que Streamlit arranque tras el clic
     else:
         print("  → App ya ACTIVA.")
 
